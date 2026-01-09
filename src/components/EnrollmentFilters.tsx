@@ -1,5 +1,6 @@
 import React from "react"
-import { FormControl, InputLabel, Select, MenuItem, Box, TextField } from "@mui/material"
+import { FormControl, InputLabel, Select, MenuItem, Box, TextField, IconButton } from "@mui/material"
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 
 interface EnrollmentFiltersProps {
   currentStatusFilter: string
@@ -39,6 +40,19 @@ export const EnrollmentFilters: React.FC<EnrollmentFiltersProps> = ({
           <MenuItem value="cancelled">Cancelled</MenuItem>
         </Select>
       </FormControl>
+      <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: 1 }}>
+        <IconButton
+          onClick={() => {
+            onStatusFilterChange("all")
+            onTextFilterChange("")
+          }}
+          disabled={currentStatusFilter === "all" && !currentTextFilter}
+          size="small"
+          title="Clear all filters"
+        >
+          <DeleteOutlineIcon />
+        </IconButton>
+      </Box>
     </Box>
   )
 }
