@@ -1,5 +1,4 @@
-import type { Enrollment, EnrollmentStatus } from '../interfaces/enrollment'
-
+import type { Enrollment } from '../interfaces/enrollment'
 import {
   Box,
   Button,
@@ -16,7 +15,7 @@ import {
   Typography,
 } from '@mui/material'
 import { EnrollmentFilters } from './EnrollmentFilters'
-import type { ChipColors } from '../interfaces/components'
+import { getStatusColor } from '../utils/statusUtils'
 
 interface EnrollmentsTableProps {
   data: Enrollment[]
@@ -28,20 +27,15 @@ interface EnrollmentsTableProps {
   loading: boolean
 }
 
-export const EnrollmentsTable = ({ data, statusFilter, textFilter, onStatusFilterChange, onTextFilterChange, onAction, loading }: EnrollmentsTableProps) => {
-
-  const getStatusColor = (status: EnrollmentStatus): ChipColors => {
-    switch (status) {
-      case 'confirmed':
-        return 'success'
-      case 'pending':
-        return 'warning'
-      case 'cancelled':
-        return 'error'
-      default:
-        return 'default'
-    }
-  }
+export const EnrollmentsTable = ({
+  data,
+  statusFilter,
+  textFilter,
+  onStatusFilterChange,
+  onTextFilterChange,
+  onAction,
+  loading
+}: EnrollmentsTableProps) => {
 
   return (
     <Stack spacing={2}>
@@ -72,7 +66,7 @@ export const EnrollmentsTable = ({ data, statusFilter, textFilter, onStatusFilte
             <TableBody>
               {loading ? (
                 <TableRow>
-                  <TableCell colSpan={6}>
+                  <TableCell colSpan={6} align="center" sx={{ py: 3 }}>
                     <CircularProgress />
                   </TableCell>
                 </TableRow>
