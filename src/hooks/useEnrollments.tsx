@@ -32,11 +32,13 @@ export const useEnrollments = () => {
   }
 
   const confirmEnrollment = (id: string) => {
-    const index = enrollments.findIndex((e: Enrollment) => e.id === id)
-    if (index === -1) return
-
-    enrollments[index].status = 'confirmed'
-    setEnrollments(enrollments)
+    setEnrollments(prev =>
+      prev.map(enrollment =>
+        enrollment.id === id
+          ? { ...enrollment, status: 'confirmed' }
+          : enrollment
+      )
+    )
   }
 
   return {

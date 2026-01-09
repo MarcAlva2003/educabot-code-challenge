@@ -12,7 +12,8 @@ export const EnrollmentFilters: React.FC<Props> = ({
 }) => {
     return (
         <Box sx={{ minWidth: 120 }}>
-            <FormControl fullWidth>
+
+            <FormControl fullWidth style={{ backgroundColor: 'red' }}>
                 <InputLabel id="status-filter-label">Filter by Status</InputLabel>
                 <Select
                     labelId="status-filter-label"
