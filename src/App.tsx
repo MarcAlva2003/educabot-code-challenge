@@ -1,59 +1,51 @@
 import { useEffect, useState } from 'react'
 import { fetchEnrollments } from './api/enrollments'
-import { EnrollmentFilters } from './components/EnrollmentFilters'
+import { EnrollmentsTable } from './components/EnrollmentsTable'
 import { NewEnrollmentForm } from './components/NewEnrollmentForm'
 import { Layout } from './components/Layout'
+import { type Enrollment } from './interfaces/enrollment'
 import {
   Alert,
   Box,
-  Button,
   Card,
   CardContent,
-  Chip,
   CircularProgress,
   Grid,
-  Paper,
   Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
   Typography,
 } from '@mui/material'
 
 function App() {
-  const [enrollments, setEnrollments] = useState<any[]>([])
+  const [enrollments, setEnrollments] = useState<Enrollment[]>([])
   const [loading, setLoading] = useState<boolean>(false)
-  const [error, setError] = useState<any>(null)
-  const [filteredEnrollments, setFilteredEnrollments] = useState<any[]>([])
+  const [error, setError] = useState<Error | null>(null)
+  const [filteredEnrollments, setFilteredEnrollments] = useState<Enrollment[]>([])
   const [statusFilter, setStatusFilter] = useState<string>('all')
 
   useEffect(() => {
     let result = enrollments
 
     if (statusFilter !== 'all') {
-      result = enrollments.filter((e: any) => e.status === statusFilter)
+      result = enrollments.filter((e: Enrollment) => e.status === statusFilter)
     }
 
     setFilteredEnrollments(result)
-  }, [statusFilter])
+  }, [statusFilter, enrollments])
 
   useEffect(() => {
     setLoading(true)
     fetchEnrollments()
-      .then((data: any) => setEnrollments(data))
-      .catch((err: any) => setError(err))
+      .then((data: Enrollment[]) => setEnrollments(data))
+      .catch((err: Error) => setError(err))
       .finally(() => setLoading(false))
   }, [])
 
-  const addEnrollment = (enrollment: any) => {
-    setEnrollments([...enrollments, enrollment])
+  const addEnrollment = (enrollment: Enrollment) => {
+    setEnrollments(prev => [...prev, enrollment])
   }
 
   const confirmEnrollment = (id: string) => {
-    const index = enrollments.findIndex((e: any) => e.id === id)
+    const index = enrollments.findIndex((e: Enrollment) => e.id === id)
     if (index === -1) return
 
     enrollments[index].status = 'confirmed'
@@ -85,71 +77,17 @@ function App() {
           <Grid size={{ xs: 12, md: 8 }}>
             <Card>
               <CardContent>
-                <Stack spacing={2}>
-                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <Typography variant="h6">Enrollments List</Typography>
-                    <EnrollmentFilters
-                      currentFilter={statusFilter}
-                      onFilterChange={setStatusFilter}
-                    />
-                  </Box>
-                  {!filteredEnrollments || filteredEnrollments.length === 0 ? (
-                    <Typography>No enrollments found.</Typography>
-                  ) : (
-                    <TableContainer component={Paper}>
-                      <Table sx={{ minWidth: 650 }} aria-label="enrollments table">
-                        <TableHead>
-                          <TableRow>
-                            <TableCell>Name</TableCell>
-                            <TableCell>Email</TableCell>
-                            <TableCell>Workshop</TableCell>
-                            <TableCell>Status</TableCell>
-                            <TableCell>Date</TableCell>
-                            <TableCell>Actions</TableCell>
-                          </TableRow>
-                        </TableHead>
-                        <TableBody>
-                          {filteredEnrollments.map((enrollment: any) => (
-                            <TableRow
-                              key={enrollment.id}
-                              sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
-                            >
-                              <TableCell component="th" scope="row">
-                                {enrollment.student_name}
-                              </TableCell>
-                              <TableCell>{enrollment.email}</TableCell>
-                              <TableCell>{enrollment.workshop}</TableCell>
-                              <TableCell>
-                                <Chip
-                                  label={enrollment.status}
-                                  color={getStatusColor(enrollment.status) as any}
-                                  size="small"
-                                />
-                              </TableCell>
-                              <TableCell>{enrollment.created_at.toLocaleDateString()}</TableCell>
-                              <TableCell>
-                                {enrollment.status === 'pending' && (
-                                  <Button
-                                    variant="contained"
-                                    size="small"
-                                    onClick={() => confirmEnrollment(enrollment.id)}
-                                  >
-                                    Confirm
-                                  </Button>
-                                )}
-                              </TableCell>
-                            </TableRow>
-                          ))}
-                        </TableBody>
-                      </Table>
-                    </TableContainer>
-                  )}
-                </Stack>
+                <EnrollmentsTable
+                  data={filteredEnrollments}
+                  filter={statusFilter}
+                  onFilterChange={setStatusFilter}
+                  onAction={confirmEnrollment}
+                />
               </CardContent>
             </Card>
           </Grid>
           <Grid size={{ xs: 12, md: 4 }}>
-            <NewEnrollmentForm onCreate={addEnrollment}/>
+            <NewEnrollmentForm onCreate={addEnrollment} />
           </Grid>
         </Grid>
       </Stack>
@@ -157,18 +95,7 @@ function App() {
   )
 }
 
-const getStatusColor = (status: string) => {
-  switch (status) {
-    case 'confirmed':
-      return 'success'
-    case 'pending':
-      return 'warning'
-    case 'cancelled':
-      return 'error'
-    default:
-      return 'default'
-  }
-}
+
 
 export default App
 
