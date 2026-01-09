@@ -14,6 +14,7 @@ import {
     Toolbar,
     Typography,
 } from '@mui/material'
+import { useNavigate } from 'react-router-dom'
 import {
     Menu as MenuIcon,
     Dashboard as DashboardIcon,
@@ -29,6 +30,7 @@ interface Props {
 
 export const Layout: React.FC<Props> = ({ children }) => {
     const [mobileOpen, setMobileOpen] = React.useState(false)
+    const navigate = useNavigate()
 
     const handleDrawerToggle = () => {
         setMobileOpen(!mobileOpen)
@@ -45,7 +47,7 @@ export const Layout: React.FC<Props> = ({ children }) => {
             <List>
                 {['Dashboard', 'Enrollments', 'Settings'].map((text, index) => (
                     <ListItem key={text} disablePadding>
-                        <ListItemButton>
+                        <ListItemButton onClick={() => navigate(text === 'Dashboard' ? '/' : `/${text.toLowerCase()}`)}>
                             <ListItemIcon>
                                 {index === 0 ? <DashboardIcon /> : index === 1 ? <PeopleIcon /> : <SettingsIcon />}
                             </ListItemIcon>
