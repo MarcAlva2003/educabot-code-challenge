@@ -4,6 +4,7 @@ import {
   Box,
   Button,
   Chip,
+  CircularProgress,
   Paper,
   Stack,
   Table,
@@ -22,9 +23,10 @@ interface EnrollmentsTableProps {
   filter: string
   onFilterChange: (filter: string) => void
   onAction: (id: string) => void
+  loading: boolean
 }
 
-export const EnrollmentsTable = ({ data, filter, onFilterChange, onAction }: EnrollmentsTableProps) => {
+export const EnrollmentsTable = ({ data, filter, onFilterChange, onAction, loading }: EnrollmentsTableProps) => {
 
   const getStatusColor = (status: EnrollmentStatus): ChipColors => {
     switch (status) {
@@ -48,7 +50,7 @@ export const EnrollmentsTable = ({ data, filter, onFilterChange, onAction }: Enr
           onFilterChange={onFilterChange}
         />
       </Box>
-      {!data || data.length === 0 ? (
+      {(!data || data.length === 0) && !loading ? (
         <Typography>No enrollments found.</Typography>
       ) : (
         <TableContainer component={Paper}>
@@ -64,37 +66,44 @@ export const EnrollmentsTable = ({ data, filter, onFilterChange, onAction }: Enr
               </TableRow>
             </TableHead>
             <TableBody>
-              {data.map((enrollment: Enrollment) => (
-                <TableRow
-                  key={enrollment.id}
-                  sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
-                >
-                  <TableCell component="th" scope="row">
-                    {enrollment.student_name}
-                  </TableCell>
-                  <TableCell>{enrollment.email}</TableCell>
-                  <TableCell>{enrollment.workshop}</TableCell>
-                  <TableCell>
-                    <Chip
-                      label={enrollment.status}
-                      color={getStatusColor(enrollment.status)}
-                      size="small"
-                    />
-                  </TableCell>
-                  <TableCell>{enrollment.created_at.toLocaleDateString()}</TableCell>
-                  <TableCell>
-                    {enrollment.status === 'pending' && (
-                      <Button
-                        variant="contained"
-                        size="small"
-                        onClick={() => onAction(enrollment.id)}
-                      >
-                        Confirm
-                      </Button>
-                    )}
+              {loading ? (
+                <TableRow>
+                  <TableCell colSpan={6}>
+                    <CircularProgress />
                   </TableCell>
                 </TableRow>
-              ))}
+              ) : (
+                data.map((enrollment: Enrollment) => (
+                  <TableRow
+                    key={enrollment.id}
+                    sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
+                  >
+                    <TableCell component="th" scope="row">
+                      {enrollment.student_name}
+                    </TableCell>
+                    <TableCell>{enrollment.email}</TableCell>
+                    <TableCell>{enrollment.workshop}</TableCell>
+                    <TableCell>
+                      <Chip
+                        label={enrollment.status}
+                        color={getStatusColor(enrollment.status)}
+                        size="small"
+                      />
+                    </TableCell>
+                    <TableCell>{enrollment.created_at.toLocaleDateString()}</TableCell>
+                    <TableCell>
+                      {enrollment.status === 'pending' && (
+                        <Button
+                          variant="contained"
+                          size="small"
+                          onClick={() => onAction(enrollment.id)}
+                        >
+                          Confirm
+                        </Button>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                )))}
             </TableBody>
           </Table>
         </TableContainer>

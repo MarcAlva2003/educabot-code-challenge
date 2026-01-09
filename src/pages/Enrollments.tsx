@@ -14,15 +14,7 @@ import { useEnrollments } from '../hooks/useEnrollments'
 import { Layout } from '../components/Layout'
 
 export const Enrollments = () => {
-  const { loading, error, filteredEnrollments, statusFilter, setStatusFilter, confirmEnrollment, addEnrollment } = useEnrollments()
-
-  if (loading) return (
-    <Layout>
-      <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
-        <CircularProgress />
-      </Box>
-    </Layout>
-  )
+  const { loading, error, filteredEnrollments, statusFilter, setStatusFilter, confirmEnrollment, addEnrollment } = useEnrollments();
 
   if (error) return (
     <Layout>
@@ -46,6 +38,7 @@ export const Enrollments = () => {
                   filter={statusFilter}
                   onFilterChange={setStatusFilter}
                   onAction={confirmEnrollment}
+                  loading={loading}
                 />
               </CardContent>
             </Card>
