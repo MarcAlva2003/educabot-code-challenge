@@ -1,3 +1,5 @@
+import type { Enrollment, EnrollmentStatus } from '../interfaces/enrollment'
+
 import {
   Box,
   Button,
@@ -13,10 +15,18 @@ import {
   Typography,
 } from '@mui/material'
 import { EnrollmentFilters } from './EnrollmentFilters'
+import type { ChipColors } from '../interfaces/components'
 
-export const EnrollmentsTable = ({ data, filter, onFilterChange, onAction }: any) => {
+interface EnrollmentsTableProps {
+  data: Enrollment[]
+  filter: string
+  onFilterChange: (filter: string) => void
+  onAction: (id: string) => void
+}
 
-  const getStatusColor = (status: any) => {
+export const EnrollmentsTable = ({ data, filter, onFilterChange, onAction }: EnrollmentsTableProps) => {
+
+  const getStatusColor = (status: EnrollmentStatus): ChipColors => {
     switch (status) {
       case 'confirmed':
         return 'success'
@@ -54,7 +64,7 @@ export const EnrollmentsTable = ({ data, filter, onFilterChange, onAction }: any
               </TableRow>
             </TableHead>
             <TableBody>
-              {data.map((enrollment: any) => (
+              {data.map((enrollment: Enrollment) => (
                 <TableRow
                   key={enrollment.id}
                   sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
@@ -67,7 +77,7 @@ export const EnrollmentsTable = ({ data, filter, onFilterChange, onAction }: any
                   <TableCell>
                     <Chip
                       label={enrollment.status}
-                      color={getStatusColor(enrollment.status) as any}
+                      color={getStatusColor(enrollment.status)}
                       size="small"
                     />
                   </TableCell>
