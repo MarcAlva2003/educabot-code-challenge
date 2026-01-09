@@ -2,11 +2,11 @@ import React, { useState } from "react"
 import { TextField, Button, Box, Typography, Paper } from "@mui/material"
 import type { Enrollment } from "../interfaces/enrollment"
 
-type Props = {
+export interface NewEnrollmentFormProps {
     onCreate: (enrollment: Enrollment) => void
 }
 
-export const NewEnrollmentForm: React.FC<Props> = ({ onCreate }) => {
+export const NewEnrollmentForm: React.FC<NewEnrollmentFormProps> = ({ onCreate }) => {
     const [name, setName] = useState("")
     const [email, setEmail] = useState("")
     const [workshop, setWorkshop] = useState("")
@@ -41,6 +41,7 @@ export const NewEnrollmentForm: React.FC<Props> = ({ onCreate }) => {
                     onChange={(e) => setName(e.target.value)}
                     required
                     fullWidth
+                    size="small"
                 />
                 <TextField
                     label="Email"
@@ -50,6 +51,7 @@ export const NewEnrollmentForm: React.FC<Props> = ({ onCreate }) => {
                     onChange={(e) => setEmail(e.target.value)}
                     required
                     fullWidth
+                    size="small"
                 />
                 <TextField
                     label="Workshop"
@@ -58,6 +60,7 @@ export const NewEnrollmentForm: React.FC<Props> = ({ onCreate }) => {
                     onChange={(e) => setWorkshop(e.target.value)}
                     required
                     fullWidth
+                    size="small"
                 />
                 <Button type="submit" variant="contained" color="primary">
                     Create
