@@ -1,9 +1,7 @@
 import {
   Alert,
-  Box,
   Card,
   CardContent,
-  CircularProgress,
   Grid,
   Stack,
   Typography,
@@ -14,7 +12,7 @@ import { useEnrollments } from '../hooks/useEnrollments'
 import { Layout } from '../components/Layout'
 
 export const Enrollments = () => {
-  const { loading, error, filteredEnrollments, statusFilter, setStatusFilter, confirmEnrollment, addEnrollment } = useEnrollments();
+  const { loading, error, filteredEnrollments, statusFilter, onStatusFilterChange, confirmEnrollment, addEnrollment, textFilter, onTextFilterChange } = useEnrollments();
 
   if (error) return (
     <Layout>
@@ -35,8 +33,10 @@ export const Enrollments = () => {
               <CardContent>
                 <EnrollmentsTable
                   data={filteredEnrollments}
-                  filter={statusFilter}
-                  onFilterChange={setStatusFilter}
+                  statusFilter={statusFilter}
+                  onStatusFilterChange={onStatusFilterChange}
+                  textFilter={textFilter}
+                  onTextFilterChange={onTextFilterChange}
                   onAction={confirmEnrollment}
                   loading={loading}
                 />

@@ -8,16 +8,33 @@ export const useEnrollments = () => {
   const [error, setError] = useState<Error | null>(null)
   const [filteredEnrollments, setFilteredEnrollments] = useState<Enrollment[]>([])
   const [statusFilter, setStatusFilter] = useState<string>('all')
+  const [textFilter, setTextFilter] = useState<string>('')
+
+  const onStatusFilterChange = (filter: string) => {
+    setStatusFilter(filter)
+  }
+
+  const onTextFilterChange = (filter: string) => {
+    setTextFilter(filter)
+  }
+
+  const filterByText = (text: string, result: Enrollment[]): Enrollment[] => {
+    return result.filter((e: Enrollment) => e.student_name.toLowerCase().includes(text.toLowerCase()) || e.email.toLowerCase().includes(text.toLowerCase()))
+  }
 
   useEffect(() => {
-    let result = enrollments
+    let result = enrollments;
 
     if (statusFilter !== 'all') {
       result = enrollments.filter((e: Enrollment) => e.status === statusFilter)
     }
 
+    if (textFilter) {
+      result = filterByText(textFilter, result)
+    }
+
     setFilteredEnrollments(result)
-  }, [statusFilter, enrollments])
+  }, [statusFilter, enrollments, textFilter]);
 
   useEffect(() => {
     setLoading(true)
@@ -47,7 +64,9 @@ export const useEnrollments = () => {
     error,
     filteredEnrollments,
     statusFilter,
-    setStatusFilter,
+    textFilter,
+    onStatusFilterChange,
+    onTextFilterChange,
     addEnrollment,
     confirmEnrollment,
   }

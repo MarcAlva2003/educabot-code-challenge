@@ -20,13 +20,15 @@ import type { ChipColors } from '../interfaces/components'
 
 interface EnrollmentsTableProps {
   data: Enrollment[]
-  filter: string
-  onFilterChange: (filter: string) => void
+  statusFilter: string
+  textFilter: string
+  onStatusFilterChange: (filter: string) => void
+  onTextFilterChange: (filter: string) => void
   onAction: (id: string) => void
   loading: boolean
 }
 
-export const EnrollmentsTable = ({ data, filter, onFilterChange, onAction, loading }: EnrollmentsTableProps) => {
+export const EnrollmentsTable = ({ data, statusFilter, textFilter, onStatusFilterChange, onTextFilterChange, onAction, loading }: EnrollmentsTableProps) => {
 
   const getStatusColor = (status: EnrollmentStatus): ChipColors => {
     switch (status) {
@@ -46,8 +48,10 @@ export const EnrollmentsTable = ({ data, filter, onFilterChange, onAction, loadi
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <Typography variant="h6">Enrollments List</Typography>
         <EnrollmentFilters
-          currentFilter={filter}
-          onFilterChange={onFilterChange}
+          currentStatusFilter={statusFilter}
+          currentTextFilter={textFilter}
+          onStatusFilterChange={onStatusFilterChange}
+          onTextFilterChange={onTextFilterChange}
         />
       </Box>
       {(!data || data.length === 0) && !loading ? (
